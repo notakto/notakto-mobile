@@ -61,7 +61,7 @@ export default function Settings() {
         {/* Header */}
         <View style={styles.header}>
           <Pressable
-            onPress={() => router.replace("/")}
+            onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
             style={({ pressed }) => [styles.backButton, pressed && styles.buttonPressed]}>
             <PixelText style={styles.backIcon}>X</PixelText>
           </Pressable>
