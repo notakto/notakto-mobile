@@ -54,6 +54,8 @@ export default function Menu() {
           {(GAME_MODES as GameModeItem[]).map((item) => (
             <Pressable
               key={item.mode}
+              accessibilityRole="button"
+              accessibilityLabel={`${item.title}: ${item.description}`}
               onPress={() => startGame(item.mode, item.requiresAuth)}
               style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}>
               <View style={styles.iconBox}>
@@ -72,6 +74,8 @@ export default function Menu() {
         </View>
         <View>
           <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Settings: Tap for settings and options"
             onPress={() => router.push("/settings")}
             style={({ pressed }) => [
               styles.card,

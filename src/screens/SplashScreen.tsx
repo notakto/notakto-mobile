@@ -55,6 +55,8 @@ function SplashStartPrompt({ onDismiss }: SplashStartPromptProps) {
   return (
     <View style={styles.promptContainer}>
       <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Insert coin to start"
         onPress={onDismiss}
         style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}>
         <PixelText style={styles.buttonText}>INSERT COIN</PixelText>
