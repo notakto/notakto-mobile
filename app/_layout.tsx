@@ -1,6 +1,7 @@
 import { PressStart2P_400Regular } from "@expo-google-fonts/press-start-2p";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import Toast, { type ToastConfig } from "react-native-toast-message";
 import CustomToast from "@/src/components/CustomToast";
 import { useDismissibleSplash } from "@/src/hooks/useDismissibleSplash";
@@ -15,6 +16,7 @@ function RootLayoutContent() {
 
   return (
     <>
+      <StatusBar style="light" />
       <Stack
         screenOptions={{
           headerShown: false,
