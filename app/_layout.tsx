@@ -1,10 +1,14 @@
 import { PressStart2P_400Regular } from "@expo-google-fonts/press-start-2p";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import * as ExpoSplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
 import Toast, { type ToastConfig } from "react-native-toast-message";
 import CustomToast from "@/src/components/CustomToast";
 import { useDismissibleSplash } from "@/src/hooks/useDismissibleSplash";
 import SplashScreen from "@/src/screens/SplashScreen";
+
+ExpoSplashScreen.preventAutoHideAsync();
 
 export const toastConfig: ToastConfig = {
   custom: (props) => <CustomToast {...props} />,
@@ -29,11 +33,17 @@ function RootLayoutContent() {
   );
 }
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     PressStart2P: PressStart2P_400Regular,
   });
 
-  if (!fontsLoaded) {
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      ExpoSplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
     return null;
   }
 
