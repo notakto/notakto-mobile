@@ -124,7 +124,6 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: 28,
-    fontWeight: "900",
     color: "#e54b4b",
     letterSpacing: 2,
     marginBottom: 12,
@@ -159,7 +158,6 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#0b0b12",
     fontSize: 10,
-    fontWeight: "900",
     letterSpacing: 1,
   },
 
