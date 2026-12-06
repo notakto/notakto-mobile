@@ -3,16 +3,18 @@ import type { ToastConfigParams } from "react-native-toast-message";
 
 import PixelText from "@/src/components/PixelText";
 
-const CustomToast = ({ text1, text2, hide }: ToastConfigParams<Record<string, never>>) => {
+const CustomToast = ({ text1, text2, hide }: ToastConfigParams<Record<string, unknown>>) => {
   return (
     <View style={styles.toast}>
       <View style={styles.content}>
         <View style={styles.textContainer}>
-          <PixelText style={styles.title} numberOfLines={1}>
-            {text1}
-          </PixelText>
+          {Boolean(text1) && (
+            <PixelText style={styles.title} numberOfLines={1}>
+              {text1}
+            </PixelText>
+          )}
 
-          {text2 && (
+          {Boolean(text2) && (
             <PixelText style={styles.message} numberOfLines={1}>
               {text2}
             </PixelText>
