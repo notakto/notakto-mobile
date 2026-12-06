@@ -6,7 +6,7 @@ import CustomToast from "@/src/components/CustomToast";
 import { useDismissibleSplash } from "@/src/hooks/useDismissibleSplash";
 import SplashScreen from "@/src/screens/SplashScreen";
 
-export const toastConfig: ToastConfig = {
+const toastConfig: ToastConfig = {
   custom: (props) => <CustomToast {...props} />,
 };
 

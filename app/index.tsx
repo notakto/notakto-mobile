@@ -7,20 +7,10 @@ import { GAME_MODES } from "@/src/constants";
 import { useNavigateGameMode } from "@/src/hooks/useNavigationGameMode";
 import { auth } from "@/src/lib/firebase";
 import { useUser } from "@/src/stores/userStore";
-// import { useGlobalModal } from "@/src/stores/globalModalStore";
-import type { GameMode } from "@/src/types";
 
 const MenuLayout = ({ children }: { children: React.ReactNode }) => {
   return <View style={styles.container}>{children}</View>;
 };
-
-interface GameModeItem {
-  mode: Exclude<GameMode, null>;
-  title: string;
-  description: string;
-  icon: string;
-  requiresAuth: boolean;
-}
 
 export default function Menu() {
   const router = useRouter();
@@ -37,7 +27,6 @@ export default function Menu() {
 
     return unsubscribe;
   }, [setUser, setAuthReady]);
-  //   const { activeModal, openModal, _closeModal } = useGlobalModal();
 
   return (
     <MenuLayout>
@@ -51,7 +40,7 @@ export default function Menu() {
         </View>
 
         <View style={styles.gameModeList}>
-          {(GAME_MODES as GameModeItem[]).map((item) => (
+          {GAME_MODES.map((item) => (
             <Pressable
               key={item.mode}
               onPress={() => startGame(item.mode, item.requiresAuth)}
@@ -83,10 +72,12 @@ export default function Menu() {
             </View>
 
             <View style={styles.textContainer}>
-              <PixelText style={styles.cardTitle}>Setting</PixelText>
+              <PixelText style={styles.cardTitle}>SETTINGS</PixelText>
 
               <PixelText style={styles.description}>TAP MORE FOR SETTINGS & OPTIONS</PixelText>
             </View>
+
+            <PixelText style={styles.arrow}>{">"}</PixelText>
           </Pressable>
         </View>
       </View>
