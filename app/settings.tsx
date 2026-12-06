@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
+import Toast from "react-native-toast-message";
 import PixelText from "@/src/components/PixelText";
 
 interface SettingItem {
@@ -51,8 +52,12 @@ const SETTINGS: SettingItem[] = [
 export default function Settings() {
   const router = useRouter();
 
-  const handleSettingPress = (action: string) => {
-    console.log(action);
+  const handleSettingPress = (_action: string) => {
+    Toast.show({
+      type: "custom",
+      text1: "Coming soon",
+      visibilityTime: 2000,
+    });
   };
 
   return (
@@ -112,7 +117,6 @@ const styles = StyleSheet.create({
 
   header: {
     width: "100%",
-    position: "relative",
   },
 
   backButton: {
