@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import PixelText from "@/src/components/PixelText";
 
 interface SettingItem {
@@ -56,8 +57,11 @@ export default function Settings() {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.content}>
+    <SafeAreaView style={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}>
+        <View style={styles.content}>
         {/* Header */}
         <View style={styles.header}>
           <Pressable
@@ -91,7 +95,8 @@ export default function Settings() {
           ))}
         </View>
       </View>
-    </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -99,15 +104,19 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0e0e1a",
+  },
+
+  scrollContent: {
+    flexGrow: 1,
     alignItems: "center",
-    justifyContent: "flex-start",
+    paddingBottom: 24,
   },
 
   content: {
     width: "100%",
     maxWidth: 672,
     paddingHorizontal: 22,
-    paddingTop: 30,
+    paddingTop: 16,
   },
 
   header: {
