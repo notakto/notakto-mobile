@@ -5,9 +5,11 @@ import {
   getAuth,
   onAuthStateChanged,
   signInWithCredential,
+  signInWithPopup,
   signOut,
   type User,
 } from "firebase/auth";
+import { Platform } from "react-native";
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -22,12 +24,19 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
-GoogleSignin.configure({
-  webClientId: process.env.EXPO_PUBLIC_FIREBASE_WEB_CLIENT_ID,
-});
+if (Platform.OS !== "web") {
+  GoogleSignin.configure({
+    webClientId: process.env.EXPO_PUBLIC_FIREBASE_WEB_CLIENT_ID,
+  });
+}
 
 export const signInWithGoogle = async (): Promise<User> => {
   try {
+    if (Platform.OS === "web") {
+      const result = await signInWithPopup(auth, new GoogleAuthProvider());
+      return result.user;
+    }
+
     await GoogleSignin.hasPlayServices();
 
     const response = await GoogleSignin.signIn();
@@ -51,7 +60,9 @@ export const signInWithGoogle = async (): Promise<User> => {
 
 export const signOutUser = async () => {
   try {
-    await GoogleSignin.signOut();
+    if (Platform.OS !== "web") {
+      await GoogleSignin.signOut();
+    }
     await signOut(auth);
   } catch (error) {
     console.error("Sign out error:", error);
