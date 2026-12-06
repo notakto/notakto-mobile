@@ -61,6 +61,8 @@ export default function Settings() {
         {/* Header */}
         <View style={styles.header}>
           <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
             onPress={() => router.replace("/")}
             style={({ pressed }) => [styles.backButton, pressed && styles.buttonPressed]}>
             <PixelText style={styles.backIcon}>X</PixelText>
@@ -74,6 +76,8 @@ export default function Settings() {
           {SETTINGS.map((item) => (
             <Pressable
               key={item.action}
+              accessibilityRole="button"
+              accessibilityLabel={`${item.title}: ${item.description}`}
               onPress={() => handleSettingPress(item.action)}
               style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}>
               <View style={styles.iconBox}>
