@@ -1,7 +1,8 @@
 import { useRouter } from "expo-router";
 import { onAuthStateChanged } from "firebase/auth";
 import { useEffect } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import PixelText from "@/src/components/PixelText";
 import { GAME_MODES } from "@/src/constants";
 import { useNavigateGameMode } from "@/src/hooks/useNavigationGameMode";
@@ -11,7 +12,15 @@ import { useUser } from "@/src/stores/userStore";
 import type { GameMode } from "@/src/types";
 
 const MenuLayout = ({ children }: { children: React.ReactNode }) => {
-  return <View style={styles.container}>{children}</View>;
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}>
+        {children}
+      </ScrollView>
+    </SafeAreaView>
+  );
 };
 
 interface GameModeItem {
@@ -98,9 +107,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#0e0e1a",
+  },
+  scrollContent: {
+    flexGrow: 1,
     alignItems: "center",
     justifyContent: "center",
-    overflow: "hidden",
+    paddingVertical: 24,
   },
   content: {
     width: "100%",

@@ -1,11 +1,14 @@
 import { Pressable, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { ToastConfigParams } from "react-native-toast-message";
 
 import PixelText from "@/src/components/PixelText";
 
 const CustomToast = ({ text1, text2, hide }: ToastConfigParams<Record<string, never>>) => {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.toast}>
+    <View style={[styles.toast, { marginTop: Math.max(insets.top, 12) }]}>
       <View style={styles.content}>
         <View style={styles.textContainer}>
           <PixelText style={styles.title} numberOfLines={1}>
@@ -52,7 +55,6 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
 
     overflow: "hidden",
-    marginTop: 35,
   },
 
   content: {
